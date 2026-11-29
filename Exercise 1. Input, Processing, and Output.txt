@@ -1,0 +1,10 @@
+   Input numItems
+    Input pricePerItem
+
+    subtotal = numItems * pricePerItem
+    salesTax = subtotal * 0.08
+    total = subtotal + salesTax
+
+    Display "Subtotal: $" + FORMAT(subtotal, 2)
+    Display "Sales Tax: $" + FORMAT(salesTax, 2)
+    Display "Total: $" + FORMAT(total, 2)
