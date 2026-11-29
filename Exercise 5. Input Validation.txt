@@ -1,0 +1,11 @@
+Declare courseNumber 
+ 
+    Display "Enter an even course number (1000-9999): "
+    Input courseNumber
+ 
+    WHILE courseNumber < 1000 OR courseNumber > 9999 OR courseNumber MOD 2 != 0
+        Display "Invalid. Try again: "
+        Input courseNumber
+    END WHILE
+ 
+    Display "Course number " + courseNumber + " accepted."
