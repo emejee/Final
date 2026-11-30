@@ -1,0 +1,30 @@
+    Module main()
+    Declare loanAmount 
+    Declare annualRate 
+    Declare years 
+    Declare payment 
+
+    getInput(loanAmount, annualRate, years)
+    payment = calcPayment(loanAmount, annualRate, years)
+    showPayment(payment)
+END Module
+
+Module getInput(loanAmount, annualRate, years)
+    Display "Enter loan amount:"
+    Input loanAmount
+    Display "Enter annual interest rate (%):"
+    Input annualRate
+    Display  "Enter number of years:"
+    Input  years
+END Module
+
+Function calcPayment(loanAmount, annualRate, years) 
+    r = annualRate / 100 / 12
+    n = years * 12
+    payment = loanAmount * r * (1 + r) ^ n / ((1 + r) ^ n - 1)
+    Returnpayment
+END Function
+
+Module showPayment(payment)
+    Display "Monthly payment: $" + (payment, 2)
+END Module      
