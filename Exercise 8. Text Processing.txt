@@ -1,0 +1,51 @@
+declare phrase,
+    declare ch 
+    declare i, length, charcount, wordcount, left, right 
+    declare is_palindrome 
+
+    display "enter a sentence or phrase: "
+    input phrase
+
+    length = length of phrase
+    charcount = 0
+    wordcount = 0
+    cleaned = ""
+
+    for i = 0 to length - 1
+        ch = lowercase(character i of phrase)
+
+         count characters excluding spaces and build cleaned string
+        if ch is not " " then
+            charcount = charcount + 1
+            cleaned = cleaned + ch
+
+             a word starts at a non-space that follows a space or the start
+            if i = 0 then
+                wordcount = wordcount + 1
+            else if character (i - 1) of phrase = " " then
+                wordcount = wordcount + 1
+            end if
+        end if
+    end for
+
+    palindrome check on the cleaned string
+    is_palindrome = true
+    left = 0
+    right = charcount - 1
+
+    while left < right
+        if character left of cleaned is not character right of cleaned then
+            is_palindrome = false
+        end if
+        left = left + 1
+        right = right - 1
+    end while
+
+    display "characters (no spaces): ", charcount
+    display "words: ", wordcount
+
+    if is_palindrome then
+        display "the phrase is a palindrome"
+    else
+        display "the phrase is not a palindrome"
+    end if
