@@ -1,0 +1,36 @@
+    declare prices[10] 
+    declare i
+    declare total, average, highest, lowest
+
+    total = 0
+
+    for i = 0 to 9
+        display "enter price", i + 1
+        input prices[i]
+        total = total + prices[i]
+    end for
+
+    highest = prices[0]
+    lowest = prices[0]
+
+    for i = 1 to 9
+        if prices[i] > highest then
+            highest = prices[i]
+        end if
+        if prices[i] < lowest then
+            lowest = prices[i]
+        end if
+    end for
+
+    average = total / 10
+
+    display "highest: ", highest
+    display "lowest: ", lowest
+    display "average: ", average
+
+    display "prices above average:"
+    for i = 0 to 9
+        if prices[i] > average then
+            display prices[i]
+        end if
+    end for
